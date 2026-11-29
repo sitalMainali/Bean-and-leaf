@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="Sorry, we couldn’t find that page at The Bean & Leaf Cafe." noindex>
+  <section class="container-x py-20 sm:py-28">
+    <p class="eyebrow text-accent-deep">404</p>
+    <h1 class="mt-3 text-display">Spilt the beans.</h1>
+    <p class="mt-6 max-w-xl text-xl text-roast">We couldn’t find that page — it may have moved when we updated our website. Here’s where most people are heading:</p>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      <li><a href="/menu" class="btn btn-primary">Menu</a></li>
+      <li><a href="/visit" class="btn btn-outline">Hours &amp; directions</a></li>
+      <li><a href="/catering" class="btn btn-outline">Catering</a></li>
+      <li><a href="/" class="btn btn-outline">Home</a></li>
+    </ul>
+  </section>
+</BaseLayout>

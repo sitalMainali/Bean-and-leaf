@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import Photo from '../components/Photo.astro';
+import { getHoursData, getSettings, getVisit, resolveImage } from '../lib/content';
+import { fullAddress } from '../lib/site';
+
+const s = await getSettings();
+const hours = await getHoursData();
+const visit = await getVisit();
+const address = fullAddress(s);
+const directions = s.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+const blocks = [
+  { id: 'parking', title: 'Parking', body: visit.parking, icon: 'P' },
+  { id: 'accessibility', title: 'Accessibility', body: visit.accessibility, icon: '♿' },
+  { id: 'dogs', title: 'Dogs welcome', body: visit.dogPolicy, icon: '🐾' },
+  { id: 'kids', title: 'Kids & families', body: visit.kids, icon: '☺' },
+  { id: 'markets', title: 'Sunday Cleveland Markets', body: visit.markets, icon: '☀' },
+].filter((b) => b.body);
+---
+
+<BaseLayout
+  title="Visit Us — 115 Bloomfield St, Cleveland"
+  description="Find The Bean & Leaf Cafe at Shop 1, 115 Bloomfield St, Cleveland QLD 4163, opposite the Cleveland Markets. Opening hours, parking, accessibility and our dog-friendly alfresco seating."
+  ogImage="visit"
+  breadcrumb={[{ name: 'Visit', path: '/visit' }]}
+>
+  <section class="container-x grid gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow text-accent-deep">Visit us</p>
+      <h1 class="mt-3 text-h1">On Bloomfield St, opposite the markets.</h1>
+      <p class="mt-6 text-xl text-roast">{visit.intro}</p>
+      <address class="mt-8 text-2xl leading-snug not-italic">
+        <span class="font-display font-bold">{s.name}</span><br />
+        {s.streetAddress}<br />{s.suburb} {s.state} {s.postcode}
+      </address>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={directions} class="btn btn-primary" data-track="Get directions" rel="noopener">Get directions</a>
+        <a href={`tel:${s.phoneE164}`} class="btn btn-outline" data-track="Call">Call {s.phone}</a>
+      </div>
+    </div>
+    <MapEmbed query={`${s.name}, ${address}`} directionsUrl={directions} label={address} />
+  </section>
+
+  <section class="bg-oat" aria-labelledby="hours-title">
+    <div class="container-x grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 id="hours-title" class="text-h2">Opening hours</h2>
+        <p class="mt-4 text-lg text-roast">All times are Queensland time (AEST).</p>
+        <OpenStatus hours={hours} class="mt-6" />
+      </div>
+      <div class="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-ink/10 sm:p-8">
+        <HoursTable hours={hours} />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x py-16 sm:py-24" aria-labelledby="know-title">
+    <h2 id="know-title" class="text-h2">Before you come</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {blocks.map((b, i) => (
+        <article id={b.id} class="scroll-mt-28 rounded-[var(--radius-card)] bg-white p-7 ring-1 ring-ink/10" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sage text-xl font-bold text-leaf" aria-hidden="true">{b.icon}</span>
+          <h3 class="mt-5 text-h3">{b.title}</h3>
+          <p class="mt-3 text-roast">{b.body}</p>
+        </article>
+      ))}
+      <article class="rounded-[var(--radius-card)] bg-leaf p-7 text-cream on-dark" data-reveal>
+        <h3 class="text-h3 text-cream">{s.seats ?? 80} seats, inside and out.</h3>
+        <p class="mt-3 text-cream/85">We don’t take bookings — just walk in. Coming with a big group? Give us a call first.</p>
+        <a href={`tel:${s.phoneE164}`} class="btn btn-outline-light mt-6" data-track="Call">Call us</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="container-x">
+    <Photo src={resolveImage(visit.photo)} alt={visit.photoAlt} shot="PHOTO: shopfront and alfresco tables on Bloomfield St, wide, morning light" aspect="21/9" sizes="100vw" widths={[640, 1024, 1440, 1920]} />
+  </section>
+</BaseLayout>

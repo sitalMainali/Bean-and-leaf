@@ -18,7 +18,7 @@ const BACK: Record<FormKind, string> = { catering: '/catering#enquiry', contact:
 /** Success: JSON for enhanced forms, 303 redirect to /thanks for plain HTML forms. */
 export function success(request: Request, form: FormKind, extra: Record<string, unknown> = {}) {
   if (wantsJson(request)) return Response.json({ ok: true, ...extra });
-  return new Response(null, { status: 303, headers: { Location: `/thanks?form=${form}` } });
+  return new Response(null, { status: 303, headers: { Location: `/thanks/${form}` } });
 }
 
 /**

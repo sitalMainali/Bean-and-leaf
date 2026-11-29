@@ -20,6 +20,7 @@ import {
   formatPrice,
 } from '../lib/content';
 import { fullAddress } from '../lib/site';
+import { DAY_KEYS, formatTime } from '../lib/hours';
 
 const home = await getHome();
 const hours = await getHoursData();
@@ -47,6 +48,13 @@ const galleryTiles = [
   ...gallery.map((g) => ({ src: g.src, alt: g.alt, shot: g.title })),
   ...GALLERY_SHOTS.map((shot) => ({ src: undefined, alt: '', shot })),
 ].slice(0, Math.max(6, gallery.length));
+const coffeePrices = menu
+  .filter((m) => m.category === 'coffee' && !m.placeholder)
+  .flatMap((m) => [m.price, ...m.variants.map((v) => v.price)])
+  .filter((p): p is number => p != null && p >= 2);
+const coffeeFrom = coffeePrices.length ? Math.min(...coffeePrices) : null;
+const openTimes = DAY_KEYS.filter((k) => !hours[k].closed).map((k) => hours[k].open).sort();
+const openFrom = openTimes[0] ? formatTime(openTimes[0]) : null;
 const marquee = ['All-day breakfast', 'Dog friendly', 'Vegan & GF options', 'Wolff specialty coffee', 'Cold press', 'Opposite the Cleveland Markets', '80 seats inside & out'];
 ---
 
@@ -186,7 +194,7 @@ const marquee = ['All-day breakfast', 'Dog friendly', 'Vegan & GF options', 'Wol
         <p class="mt-6 text-lg text-cream/85">{home.coffeeBody}</p>
         <dl class="mt-8 grid grid-cols-2 gap-6 border-t border-cream/20 pt-6">
           <div><dt class="text-cream/70">Roaster</dt><dd class="font-display text-2xl font-bold">Wolff Coffee Roasters</dd></div>
-          <div><dt class="text-cream/70">Cups from</dt><dd class="font-display text-2xl font-bold">$4 · 6am daily</dd></div>
+          {coffeeFrom != null && <div><dt class="text-cream/70">Coffee from</dt><dd class="font-display text-2xl font-bold">${formatPrice(coffeeFrom)}{openFrom && ` · ${openFrom} daily`}</dd></div>}
         </dl>
       </div>
     </div>

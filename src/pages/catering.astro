@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import { getCatering, getSettings, resolveImage } from '../lib/content';
+import { SITE_URL } from '../lib/site';
+
+const c = await getCatering();
+const s = await getSettings();
+const isPlaceholder = (t: string | null | undefined) => !!t && t.includes('[PLACEHOLDER]');
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Catering',
+  name: 'Office and event catering in Cleveland',
+  provider: { '@id': `${SITE_URL}/#cafe` },
+  areaServed: ['Cleveland', 'Redlands Coast'],
+  description: c.intro,
+};
+---
+
+<BaseLayout
+  title="Catering Cleveland — Office Morning Teas, Platters & Coffee Runs"
+  description="Catering in Cleveland from The Bean & Leaf on Bloomfield St: office morning teas, platters, coffee runs and event catering for Redland City Council teams, local businesses and celebrations."
+  ogImage="catering"
+  breadcrumb={[{ name: 'Catering', path: '/catering' }]}
+  extraSchema={[serviceSchema]}
+>
+  <section class="container-x grid gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-7">
+      <p class="eyebrow text-accent-deep">Catering Cleveland</p>
+      <h1 class="mt-3 text-h1">{c.headline}</h1>
+      <p class="mt-6 max-w-2xl text-xl text-roast">{c.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#enquiry" class="btn btn-primary">Send an enquiry</a>
+        <a href={`tel:${s.phoneE164}`} class="btn btn-outline" data-track="Call">Call {s.phone}</a>
+      </div>
+    </div>
+    <div class="lg:col-span-5">
+      <Photo src={resolveImage(c.photo)} alt={c.photoAlt} shot="PHOTO: catering platter on a boardroom table, overhead, natural light" aspect="4/3" priority />
+    </div>
+  </section>
+
+  <section class="container-x" aria-labelledby="offer-title">
+    <h2 id="offer-title" class="sr-only">What we offer</h2>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {c.offerings.map((o, i) => (
+        <li class="flex flex-col rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-ink/10" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <Photo src={resolveImage(o.photo)} alt={o.photoAlt} shot={`PHOTO: ${o.title.toLowerCase()}`} aspect="3/2" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+          <h3 class="mt-5 text-h3">{o.title}</h3>
+          <p class="mt-2 flex-1 text-roast">{o.description}</p>
+          {o.priceGuide && <p class:list={['mt-4 font-bold', isPlaceholder(o.priceGuide) ? 'text-accent-deep' : 'text-ink']}>{o.priceGuide}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-x py-16 sm:py-24" aria-labelledby="office-title">
+    <div class="on-dark grid gap-10 rounded-[2rem] bg-leaf p-8 text-cream sm:p-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow text-leaf-light">For local offices &amp; Council teams</p>
+        <h2 id="office-title" class="mt-3 text-h2 text-cream">{c.officePitchTitle}</h2>
+        <p class="mt-5 text-lg text-cream/85">{c.officePitch}</p>
+      </div>
+      <dl class="grid content-start gap-4 sm:grid-cols-2" data-reveal>
+        <div class="rounded-2xl bg-cream/10 p-5 ring-1 ring-cream/20">
+          <dt class="text-cream/75">Minimum order</dt>
+          <dd class="mt-1 font-display text-2xl font-bold">{c.minimumOrder}</dd>
+        </div>
+        <div class="rounded-2xl bg-cream/10 p-5 ring-1 ring-cream/20">
+          <dt class="text-cream/75">Lead time</dt>
+          <dd class="mt-1 font-display text-2xl font-bold">{c.leadTime}</dd>
+        </div>
+        <div class="rounded-2xl bg-cream/10 p-5 ring-1 ring-cream/20 sm:col-span-2">
+          <dt class="text-cream/75">Pick-up &amp; delivery</dt>
+          <dd class="mt-1 text-lg">{c.deliveryInfo}</dd>
+        </div>
+        <div class="rounded-2xl bg-cream/10 p-5 ring-1 ring-cream/20 sm:col-span-2">
+          <dt class="text-cream/75">Dietary needs</dt>
+          <dd class="mt-1 text-lg">Vegan, vegetarian, dairy-free and gluten-free options — just tell us in your enquiry.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="enquiry" class="container-x scroll-mt-24" aria-labelledby="enquiry-title">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <h2 id="enquiry-title" class="text-h2">Tell us about your event.</h2>
+        <p class="mt-4 text-lg text-roast">We’ll reply within one business day with ideas and a quote. You’ll get a copy of your enquiry by email straight away.</p>
+        <p class="mt-6 text-lg">Prefer to talk? <a href={`tel:${s.phoneE164}`} class="font-bold text-accent-deep underline" data-track="Call">{s.phone}</a></p>
+      </div>
+      <div class="rounded-[2rem] bg-white p-6 ring-1 ring-ink/10 sm:p-10">
+        <FormShell
+          kind="catering"
+          id="catering-form"
+          submitLabel="Send enquiry"
+          trackEvent="Catering enquiry sent"
+          successTitle="Thanks — your enquiry is in."
+          successBody="We’ve emailed you a copy and we’ll be in touch within one business day. If it’s urgent, give us a call."
+          phone={s.phone}
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <Field formId="catering-form" name="name" label="Your name" required autocomplete="name" />
+            <Field formId="catering-form" name="company" label="Company or organisation" autocomplete="organization" />
+            <Field formId="catering-form" name="email" label="Email" type="email" required autocomplete="email" inputmode="email" />
+            <Field formId="catering-form" name="phone" label="Phone" type="tel" required autocomplete="tel" inputmode="tel" />
+            <Field formId="catering-form" name="date" label="Date needed" type="date" required />
+            <Field formId="catering-form" name="people" label="Number of people" type="number" required inputmode="numeric" min="1" max="2000" />
+            <Field formId="catering-form" name="budget" label="Budget" type="select" options={['Under $150', '$150–$300', '$300–$600', '$600–$1,000', 'Over $1,000', 'Not sure yet']} class="sm:col-span-2" />
+            <Field formId="catering-form" name="notes" label="Anything else?" type="textarea" hint="What you’d like, timing, dietary needs, delivery address…" class="sm:col-span-2" />
+          </div>
+        </FormShell>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
