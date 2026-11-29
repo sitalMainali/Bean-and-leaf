@@ -41,7 +41,7 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Bricolage Grotesque',
       cssVariable: '--ff-display',
-      fallbacks: ['system-ui', 'sans-serif'],
+      fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
           {
@@ -56,7 +56,10 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Atkinson Hyperlegible Next',
       cssVariable: '--ff-body',
-      fallbacks: ['system-ui', 'sans-serif'],
+      fallbacks: ['Arial', 'sans-serif'],
+      // Body text never swaps after first paint (no layout shift); the file is preloaded so it is
+      // used on almost every visit, and the metric-matched Arial fallback covers slow connections.
+      display: 'optional',
       options: {
         variants: [
           {

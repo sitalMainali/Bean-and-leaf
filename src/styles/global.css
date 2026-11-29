@@ -170,6 +170,13 @@
 }
 
 @layer utilities {
+  /* <html class="js"> is set by an inline script before first paint. */
+  .js .js-hide {
+    display: none !important;
+  }
+  html:not(.js) .nojs-hide {
+    display: none !important;
+  }
   .hp-field {
     position: absolute !important;
     left: -10000px !important;

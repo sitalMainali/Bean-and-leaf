@@ -69,7 +69,8 @@ test.describe('open-now badge in the browser (mocked clock)', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/');
-    await expect(page.locator('[data-open-status] [data-detail]').first()).toContainText('Mon–Fri 6am–2pm');
+    await expect(page.locator('[data-open-status] [data-summary]').first()).toContainText('Mon–Fri 6am–2pm');
+    await expect(page.locator('[data-open-status] [data-summary]').first()).toBeVisible();
     await ctx.close();
   });
 });
