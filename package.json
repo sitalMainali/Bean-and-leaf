@@ -42,5 +42,9 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "path-to-regexp@6": "6.3.0",
+    "fflate": "^0.8.2"
   }
 }
