@@ -1,0 +1,27 @@
+{
+  "name": "Breakfast Stack",
+  "category": "breakfast",
+  "description": "Baby spinach, mushrooms, cherry tomatoes, asparagus, avocado, free-range poached egg, herbed feta, Turkish toast.",
+  "price": 24.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add bacon",
+      "price": 4.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 50
+}

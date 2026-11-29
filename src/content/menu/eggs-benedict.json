@@ -1,0 +1,39 @@
+{
+  "name": "Eggs Benedict",
+  "category": "breakfast",
+  "description": "2 free-range poached eggs, spinach, house-made hollandaise, Turkish toast.",
+  "price": null,
+  "variants": [
+    {
+      "label": "With smashed avo or ham",
+      "price": 21.9
+    },
+    {
+      "label": "Bacon Benedict",
+      "price": 22.9
+    },
+    {
+      "label": "Smoked Salmon Benedict",
+      "price": 25.9
+    }
+  ],
+  "addOns": [
+    {
+      "label": "On croissant instead",
+      "price": 5
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 110
+}

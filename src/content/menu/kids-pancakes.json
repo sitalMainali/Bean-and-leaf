@@ -1,0 +1,17 @@
+{
+  "name": "Kids Pancakes",
+  "category": "kids",
+  "description": "2 house-made pancakes, vanilla ice cream, sprinkles, maple syrup.",
+  "price": 13.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 550
+}

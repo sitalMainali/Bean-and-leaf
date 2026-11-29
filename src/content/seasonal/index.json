@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "eyebrow": "Summer iced menu",
+  "title": "Cold coffee for hot Cleveland days.",
+  "blurb": "Wolff espresso over ice, slow cold press and fruit frappes — made to take across to the markets or down to the waterfront.",
+  "items": ["iced-latte", "iced-coffee", "cold-press", "frappes", "placeholder-summer-iced-special"],
+  "photo": null,
+  "photoAlt": ""
+}

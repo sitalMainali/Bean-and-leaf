@@ -1,0 +1,15 @@
+{
+  "name": "Coffee Extras",
+  "category": "coffee",
+  "description": "Soy, lactose free, almond, coconut or oat milk, syrups, decaf, cream, extra shot or honey.",
+  "price": 0.8,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 440
+}

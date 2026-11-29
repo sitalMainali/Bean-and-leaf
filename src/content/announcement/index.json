@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "message": "New owner, same great coffee — come say hello. Free coffee when you join our list.",
+  "linkText": "Join now",
+  "linkUrl": "/rewards",
+  "tone": "info",
+  "startDate": null,
+  "endDate": null
+}

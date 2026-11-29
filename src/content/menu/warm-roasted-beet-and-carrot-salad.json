@@ -1,0 +1,27 @@
+{
+  "name": "Warm Roasted Beet and Carrot Salad",
+  "category": "lunch",
+  "description": "Rocket, cranberries, pear, parmesan, seed and nut crunch, orange honey mustard dressing.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Salad",
+      "price": 18.9
+    },
+    {
+      "label": "With chicken",
+      "price": 22.9
+    }
+  ],
+  "addOns": [],
+  "tags": [
+    "GF",
+    "N"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 310
+}

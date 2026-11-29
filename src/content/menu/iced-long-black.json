@@ -1,0 +1,19 @@
+{
+  "name": "Iced Long Black",
+  "category": "iced",
+  "description": "Espresso, water and ice.",
+  "price": 8.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "VG",
+    "DF",
+    "GF"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 480
+}

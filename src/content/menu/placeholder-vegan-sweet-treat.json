@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Vegan Sweet Treat",
+  "category": "cakes",
+  "description": "[PLACEHOLDER] Describe a vegan sweet. Check dietary tags before publishing.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 360
+}

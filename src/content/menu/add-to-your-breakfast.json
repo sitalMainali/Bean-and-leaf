@@ -1,0 +1,36 @@
+{
+  "name": "Add to Your Breakfast",
+  "category": "breakfast",
+  "description": "Extra sides for any breakfast.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Chipolata or hash brown",
+      "price": 2.9
+    },
+    {
+      "label": "Egg your way, sautéed spinach or grilled tomato",
+      "price": 3.9
+    },
+    {
+      "label": "Avo, haloumi, ham or baked beans",
+      "price": 3.9
+    },
+    {
+      "label": "Sautéed mushrooms or bacon rasher",
+      "price": 4.9
+    },
+    {
+      "label": "Smoked salmon",
+      "price": 7.9
+    }
+  ],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 190
+}

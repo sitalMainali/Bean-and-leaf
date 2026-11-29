@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Gluten-Free Slice",
+  "category": "cakes",
+  "description": "[PLACEHOLDER] Describe a gluten-free cabinet sweet. Check dietary tags before publishing.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 350
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Ultimate Breaky Roll",
+  "category": "breakfast",
+  "description": "Bacon, free-range fried egg, mixed leaves, haloumi, smashed avo, tomato aioli, toasted milk bun.",
+  "price": 22.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add a hash brown",
+      "price": 2.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 90
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Scrambled Eggs and Toast",
+  "category": "breakfast",
+  "description": "Scrambled free-range eggs, 2 slices of toast, house-made tomato relish.",
+  "price": 14.9,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add bacon",
+      "price": 4.9
+    },
+    {
+      "label": "Add grilled tomato",
+      "price": 3.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 140
+}

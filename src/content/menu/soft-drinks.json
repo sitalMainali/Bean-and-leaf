@@ -1,0 +1,15 @@
+{
+  "name": "Soft Drinks",
+  "category": "drinks",
+  "description": "Coke, Coke No Sugar, lemonade, ginger beer, lemon lime & bitters, sparkling mineral water.",
+  "price": 5.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 610
+}

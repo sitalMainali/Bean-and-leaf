@@ -1,0 +1,15 @@
+{
+  "name": "Iced Mocha",
+  "category": "iced",
+  "description": "Espresso, chocolate, cream and ice cream.",
+  "price": 8.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 470
+}

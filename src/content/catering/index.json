@@ -1,0 +1,17 @@
+{
+  "headline": "Catering for Cleveland offices, meetings and events.",
+  "intro": "From a tray of coffees for the morning meeting to platters for a team celebration, we’ll cater it fresh from our kitchen on Bloomfield St. Our owner is a chef with more than 13 restaurants’ worth of experience — so the food is the real thing.",
+  "officePitchTitle": "Just around the corner from Council.",
+  "officePitch": "We’re a short walk from Redland City Council’s Cleveland offices and the businesses along Bloomfield St and Middle St. Call in your coffee run, book a morning tea for the team, or let us look after your next workshop. We can invoice your organisation.",
+  "minimumOrder": "[PLACEHOLDER] e.g. $150 or 10 people",
+  "leadTime": "[PLACEHOLDER] e.g. 48 hours’ notice (24 hours for coffee runs)",
+  "deliveryInfo": "[PLACEHOLDER] Pick-up from the cafe, or delivery within Cleveland — confirm delivery area and any fee.",
+  "offerings": [
+    { "title": "Office morning teas", "description": "Pastries, slices, fruit and a coffee order for the team — set up and ready when your meeting starts.", "priceGuide": "[PLACEHOLDER] from $__ per person", "photo": null, "photoAlt": "" },
+    { "title": "Platters", "description": "Sandwich, wrap, fruit and sweets platters for lunches, training days and workshops. Vegan and gluten-free options available.", "priceGuide": "[PLACEHOLDER] from $__ per platter", "photo": null, "photoAlt": "" },
+    { "title": "Coffee runs", "description": "Phone or email your order ahead and we’ll have a carry tray of Wolff coffees ready to grab.", "priceGuide": "Menu prices", "photo": null, "photoAlt": "" },
+    { "title": "Events & celebrations", "description": "Birthdays, christenings, wakes and community events — in the cafe (up to 80 seats) or catered to your venue.", "priceGuide": "[PLACEHOLDER] Quoted per event", "photo": null, "photoAlt": "" }
+  ],
+  "photo": null,
+  "photoAlt": ""
+}

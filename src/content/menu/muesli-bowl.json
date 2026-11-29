@@ -1,0 +1,18 @@
+{
+  "name": "Muesli Bowl",
+  "category": "breakfast",
+  "description": "Layered bowl of mixed berries, fruit and nut toasted muesli, low-fat sweet Greek yoghurt.",
+  "price": 16.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "V",
+    "N"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 180
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Toast (2 slices)",
+  "category": "breakfast",
+  "description": "Choice of Texas-cut white, wholemeal, Turkish or sourdough with your choice of spread: butter, raspberry jam, Vegemite, peanut butter, honey, Nutella, Biscoff or cinnamon butter.",
+  "price": 9,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 150
+}

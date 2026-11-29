@@ -1,0 +1,15 @@
+{
+  "name": "Milk & Smoothie Extras",
+  "category": "drinks",
+  "description": "Soy, almond, coconut, lactose free or oat milk, or protein powder (for shakes, smoothies and frappes).",
+  "price": 1.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 620
+}

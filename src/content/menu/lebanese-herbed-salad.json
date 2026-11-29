@@ -1,0 +1,26 @@
+{
+  "name": "Lebanese Herbed Salad",
+  "category": "lunch",
+  "description": "Cucumber, capsicum, cherry tomato, spring onion, parsley, mint, sumac, lemon dressing, labneh, crunchy croutons, pomegranate molasses.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Salad",
+      "price": 18.9
+    },
+    {
+      "label": "With chicken",
+      "price": 22.9
+    }
+  ],
+  "addOns": [],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 300
+}

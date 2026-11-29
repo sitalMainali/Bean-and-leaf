@@ -1,0 +1,27 @@
+{
+  "name": "Go Green",
+  "category": "breakfast",
+  "description": "Grilled broccolini, asparagus, haloumi, smashed avo, basil pesto, mixed seeds, rocket, sourdough toast.",
+  "price": 26.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add a free-range poached egg",
+      "price": 3.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 40
+}

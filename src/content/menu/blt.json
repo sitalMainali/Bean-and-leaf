@@ -1,0 +1,22 @@
+{
+  "name": "BLT",
+  "category": "lunch",
+  "description": "Bacon, lettuce, tomato, zesty aioli, toasted Turkish. Served with chips.",
+  "price": 21.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 240
+}

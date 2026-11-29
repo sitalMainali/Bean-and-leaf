@@ -1,0 +1,22 @@
+{
+  "name": "B.L.A.T.H",
+  "category": "lunch",
+  "description": "Sandwich of bacon, lettuce, avocado, tomato, haloumi and zesty aioli on toasted Turkish.",
+  "price": 23.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 200
+}

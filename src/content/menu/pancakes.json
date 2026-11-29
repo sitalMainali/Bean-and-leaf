@@ -1,0 +1,15 @@
+{
+  "name": "Pancakes",
+  "category": "breakfast",
+  "description": "3 house-made pancakes with your choice of mixed berries or crispy bacon, ice cream and maple syrup.",
+  "price": 19.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 130
+}

@@ -1,0 +1,11 @@
+{
+  "monday": { "closed": false, "open": "06:00", "close": "14:00" },
+  "tuesday": { "closed": false, "open": "06:00", "close": "14:00" },
+  "wednesday": { "closed": false, "open": "06:00", "close": "14:00" },
+  "thursday": { "closed": false, "open": "06:00", "close": "14:00" },
+  "friday": { "closed": false, "open": "06:00", "close": "14:00" },
+  "saturday": { "closed": false, "open": "06:00", "close": "13:00" },
+  "sunday": { "closed": false, "open": "06:00", "close": "13:00" },
+  "exceptions": [],
+  "note": "A 15% surcharge applies on public holidays."
+}

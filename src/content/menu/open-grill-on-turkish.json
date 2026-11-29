@@ -1,0 +1,22 @@
+{
+  "name": "Open Grill on Turkish",
+  "category": "lunch",
+  "description": "Chicken — sweet chilli sauce, avo, bacon, cheese, spring onion. Antipasto vege — basil pesto, spinach, herbed feta. Ham — sundried tomato pesto, cheese, tomato, red onion, aioli.",
+  "price": 16.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 260
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Vege Burger",
+  "category": "lunch",
+  "description": "Sautéed mushrooms, grilled haloumi, lettuce, tomato, onion, aioli, tomato relish, toasted milk bun. Served with chips.",
+  "price": 21.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 230
+}

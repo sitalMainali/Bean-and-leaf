@@ -1,0 +1,15 @@
+{
+  "name": "Smoothies",
+  "category": "iced",
+  "description": "Banana Breakfast — banana, muesli, honey, milk. Berry Good — mixed berries, honey, milk. Choc-Espresso — banana, chia, cinnamon, chocolate, espresso, milk. Mango & Banana — mango, banana, mango syrup, milk. The Lean Green — banana, cucumber, spinach, chia, milk. All with dairy-free sorbet.",
+  "price": 9.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 510
+}
