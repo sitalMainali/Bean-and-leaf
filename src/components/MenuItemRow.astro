@@ -1,0 +1,51 @@
+---
+import type { MenuItem } from '../lib/content';
+import { formatPrice } from '../lib/content';
+import DietaryTags from './DietaryTags.astro';
+import { Picture } from 'astro:assets';
+interface Props {
+  item: MenuItem;
+  compact?: boolean;
+}
+const { item, compact = false } = Astro.props;
+const hasVariantPrices = item.price == null && item.variants.length > 0;
+---
+
+<li
+  class:list={['menu-item break-inside-avoid border-b border-ink/12 py-5', item.placeholder && 'rounded-lg bg-accent/10 px-3']}
+  data-menu-item
+  data-tags={item.tags.join(' ')}
+>
+  <article class="flex gap-4">
+    {item.photo && !compact && (
+      <Picture src={item.photo} alt={item.photoAlt} formats={['avif', 'webp']} widths={[96, 192]} sizes="96px" class="no-print h-24 w-24 shrink-0 rounded-xl object-cover" loading="lazy" layout="none" />
+    )}
+    <div class="min-w-0 flex-1">
+      <div class="flex items-baseline gap-3">
+        <h3 class="font-display text-[1.35rem] leading-tight font-bold">{item.name}</h3>
+        <span class="mb-1 hidden flex-1 border-b-2 border-dotted border-ink/25 sm:block" aria-hidden="true"></span>
+        {item.price != null ? (
+          <p class="ml-auto font-display text-xl font-bold whitespace-nowrap sm:ml-0"><span class="sr-only">Price </span>${formatPrice(item.price)}</p>
+        ) : !hasVariantPrices ? (
+          <p class:list={['ml-auto text-sm font-bold whitespace-nowrap sm:ml-0', item.placeholder ? 'text-accent-deep' : 'text-roast']}>{item.placeholder ? 'Price TBC' : ''}</p>
+        ) : null}
+      </div>
+      {item.description && <p class="mt-1.5 text-roast">{item.description}</p>}
+      {hasVariantPrices && (
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          {item.variants.map((v) => (
+            <li>{v.label} <span class="font-bold">{v.price != null ? `$${formatPrice(v.price)}` : 'TBC'}</span></li>
+          ))}
+        </ul>
+      )}
+      {item.addOns.length > 0 && (
+        <p class="mt-2 text-[0.95rem] text-roast">
+          {item.addOns.map((a, i) => (
+            <span>{i > 0 && ' · '}{a.label} <span class="font-bold text-ink">+${formatPrice(a.price)}</span></span>
+          ))}
+        </p>
+      )}
+      <div class="mt-2.5"><DietaryTags tags={item.tags} /></div>
+    </div>
+  </article>
+</li>

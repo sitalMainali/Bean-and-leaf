@@ -24,7 +24,7 @@ export default defineConfig({
     keystatic(),
     sitemap({
       filter: (page) =>
-        !page.includes('/keystatic') && !page.includes('/thanks') && !page.includes('/rewards/confirmed'),
+        !page.includes('/keystatic') && !page.includes('/menu/print') && !page.includes('/thanks') && !page.includes('/rewards/confirmed'),
     }),
   ],
   vite: {

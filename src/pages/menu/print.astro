@@ -1,0 +1,73 @@
+---
+/**
+ * Print-friendly menu: one compact page set, no photos, no navigation.
+ * Generated from the same CMS data as /menu, so it is always up to date.
+ */
+import { Font } from 'astro:assets';
+import '../../styles/global.css';
+import { getMenuByCategory, getMenuSettings, getSettings, getHoursData, formatPrice } from '../../lib/content';
+import { groupedHours } from '../../lib/hours';
+import { SITE_URL } from '../../lib/site';
+
+const categories = (await getMenuByCategory()).filter((c) => c.items.length > 0);
+const notes = await getMenuSettings();
+const s = await getSettings();
+const hours = await getHoursData();
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Printable menu | The Bean & Leaf Cafe, Cleveland</title>
+    <meta name="description" content="Printable menu for The Bean & Leaf Cafe, Bloomfield St, Cleveland QLD." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={`${SITE_URL}/menu`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--ff-display" preload />
+    <Font cssVariable="--ff-body" />
+  </head>
+  <body class="bg-white">
+    <main class="mx-auto max-w-5xl px-5 py-8 print:p-0">
+      <div class="no-print mb-6 flex flex-wrap gap-3">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print this menu</button>
+        <a href="/menu" class="btn btn-outline">Back to the menu</a>
+      </div>
+      <header class="flex flex-wrap items-end justify-between gap-4 border-b-4 border-ink pb-4">
+        <div>
+          <p class="font-display text-4xl font-extrabold text-leaf">The Bean &amp; Leaf</p>
+          <p class="font-bold">Menu · Served all day</p>
+        </div>
+        <p class="text-right text-sm">
+          {s.streetAddress}, {s.suburb} {s.state} {s.postcode}<br />
+          {s.phone} · {groupedHours(hours).map((g) => `${g.label} ${g.text}`).join(' · ')}
+        </p>
+      </header>
+      <div class="mt-6 columns-1 gap-10 text-[0.95rem] leading-snug sm:columns-2">
+        {categories.map((c) => (
+          <section class="mb-6 break-inside-avoid-column" aria-labelledby={`p-${c.value}`}>
+            <h2 id={`p-${c.value}`} class="mb-2 border-b-2 border-ink pb-1 text-2xl">{c.label}</h2>
+            <ul>
+              {c.items.map((i) => (
+                <li class="break-inside-avoid py-1.5">
+                  <p class="flex justify-between gap-3 font-bold">
+                    <span>{i.name}{i.tags.length > 0 && <span class="ml-1 text-xs font-normal">({i.tags.join(', ')})</span>}</span>
+                    <span class="whitespace-nowrap">{i.price != null ? `$${formatPrice(i.price)}` : i.variants.length ? '' : i.placeholder ? 'TBC' : ''}</span>
+                  </p>
+                  {i.description && <p class="text-[0.9rem]">{i.description}</p>}
+                  {i.price == null && i.variants.length > 0 && <p class="text-[0.9rem]">{i.variants.map((v) => `${v.label} $${formatPrice(v.price)}`).join(' · ')}</p>}
+                  {i.addOns.length > 0 && <p class="text-[0.85rem] italic">{i.addOns.map((a) => `${a.label} +$${formatPrice(a.price)}`).join(' · ')}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <footer class="mt-4 border-t-2 border-ink pt-3 text-[0.8rem]">
+        <p>V vegetarian · VG vegan · GF gluten free · GFO gluten-free option · DF dairy free · N contains nuts</p>
+        {notes.notes.map((n) => <p class="mt-1">{n}</p>)}
+      </footer>
+    </main>
+  </body>
+</html>
