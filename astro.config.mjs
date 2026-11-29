@@ -29,6 +29,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // The /keystatic admin UI is one large (lazy, admin-only) bundle; it never loads on public pages.
+    build: { chunkSizeWarningLimit: 6000 },
   },
   image: {
     layout: 'constrained',
