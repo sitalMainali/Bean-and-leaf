@@ -1,0 +1,16 @@
+---
+import { DIETARY_TAGS, type DietaryTag } from '../lib/menu-constants';
+interface Props {
+  tags: DietaryTag[];
+}
+const { tags } = Astro.props;
+const label = (t: DietaryTag) => DIETARY_TAGS.find((d) => d.value === t)?.label ?? t;
+---
+
+{tags.length > 0 && (
+  <ul class="flex flex-wrap gap-1.5" aria-label="Dietary information">
+    {tags.map((t) => (
+      <li><abbr title={label(t)} class:list={['tag no-underline', t === 'N' && 'tag-n']}><span aria-hidden="true">{t}</span><span class="sr-only">{label(t)}</span></abbr></li>
+    ))}
+  </ul>
+)}

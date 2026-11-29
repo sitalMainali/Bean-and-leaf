@@ -1,0 +1,43 @@
+---
+/**
+ * Analytics behind one flag: PUBLIC_ANALYTICS_PROVIDER = none | plausible | ga4
+ * PUBLIC_ANALYTICS_ID = the Plausible domain (e.g. thebeanandleaf.com.au) or the GA4 measurement ID (G-XXXXXXX).
+ *
+ * Track any click by adding data-track="Event name" to a link or button.
+ * Forms call window.baTrack('Catering enquiry sent') etc. after a successful submit.
+ */
+import { PUBLIC_ANALYTICS_PROVIDER, PUBLIC_ANALYTICS_ID } from 'astro:env/client';
+const provider = PUBLIC_ANALYTICS_ID ? PUBLIC_ANALYTICS_PROVIDER : 'none';
+---
+
+{provider === 'plausible' && (
+  <>
+    <script is:inline defer data-domain={PUBLIC_ANALYTICS_ID} src="https://plausible.io/js/script.js"></script>
+    <script is:inline>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};</script>
+  </>
+)}
+{provider === 'ga4' && (
+  <script is:inline define:vars={{ id: PUBLIC_ANALYTICS_ID }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id, { anonymize_ip: true });
+    // Load gtag.js after the page is idle so it never slows first paint.
+    const load = () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s); };
+    if ('requestIdleCallback' in window) addEventListener('load', () => requestIdleCallback(load, { timeout: 4000 }));
+    else addEventListener('load', () => setTimeout(load, 2000));
+  </script>
+)}
+<script is:inline define:vars={{ provider }}>
+  window.baTrack = function (name, props) {
+    try {
+      if (provider === 'plausible' && window.plausible) window.plausible(name, props ? { props } : undefined);
+      else if (provider === 'ga4' && window.gtag) window.gtag('event', name.toLowerCase().replace(/[^a-z0-9]+/g, '_'), props || {});
+      (window.__baEvents = window.__baEvents || []).push(name);
+    } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    const el = e.target instanceof Element ? e.target.closest('[data-track]') : null;
+    if (el) window.baTrack(el.getAttribute('data-track'));
+  }, { capture: true });
+</script>

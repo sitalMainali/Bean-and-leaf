@@ -1,0 +1,58 @@
+---
+/**
+ * Live "Open now · Closes at 2pm" badge, computed in the visitor's browser in Brisbane time.
+ * Without JavaScript it shows a static summary of the week's hours instead.
+ */
+import { formatTime, groupedHours, type HoursData } from '../lib/hours';
+interface Props {
+  hours: HoursData;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { hours, tone = 'light', class: cls = '' } = Astro.props;
+const summary = groupedHours(hours)
+  .map((g) => `${g.label} ${g.text}`)
+  .join(' · ');
+const opens = [...new Set(Object.values(hours).filter((d): d is { closed: boolean; open: string; close: string } => !!d && typeof d === 'object' && 'open' in d && !d.closed).map((d) => d.open))].sort();
+const fallbackHeadline = opens.length === 1 ? `Open daily from ${formatTime(opens[0]!)}` : 'Opening hours';
+const hoursJson = JSON.stringify({ ...hours });
+---
+
+<p
+  class:list={[
+    'inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full px-4 py-2 text-base font-bold',
+    tone === 'light' ? 'bg-white/70 text-ink ring-1 ring-ink/15' : 'bg-ink/30 text-cream ring-1 ring-cream/25',
+    cls,
+  ]}
+  data-open-status
+  data-hours={hoursJson}
+  aria-live="polite"
+>
+  <span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+    <span data-dot class="h-3 w-3 rounded-full bg-roast/50"></span>
+  </span>
+  <span data-headline>{fallbackHeadline}</span>
+  <span data-detail class:list={['font-normal', tone === 'light' ? 'text-roast' : 'text-cream/85']}>{summary}</span>
+</p>
+
+<script>
+  import { describeStatus, getOpenStatus, type HoursData } from '../lib/hours';
+
+  function render() {
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+      try {
+        const hours = JSON.parse(el.dataset.hours || '{}') as HoursData;
+        const d = describeStatus(getOpenStatus(hours, new Date()));
+        el.querySelector('[data-headline]')!.textContent = d.headline;
+        el.querySelector('[data-detail]')!.textContent = d.detail;
+        el.dataset.state = d.isOpen ? 'open' : 'closed';
+        const dot = el.querySelector<HTMLElement>('[data-dot]')!;
+        dot.className = `h-3 w-3 rounded-full ${d.isOpen ? 'bg-leaf-mid' : 'bg-accent-deep'}`;
+      } catch {
+        /* keep the static fallback */
+      }
+    });
+  }
+  render();
+  setInterval(render, 60_000);
+</script>

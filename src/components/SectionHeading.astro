@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  tone?: 'light' | 'dark';
+  as?: 'h1' | 'h2';
+  class?: string;
+  id?: string;
+}
+const { eyebrow, title, intro, tone = 'light', as: Tag = 'h2', class: cls = '', id } = Astro.props;
+---
+
+<div class:list={['max-w-3xl', cls]} data-reveal>
+  {eyebrow && <p class:list={['eyebrow mb-3', tone === 'light' ? 'text-accent-deep' : 'text-leaf-light']}>{eyebrow}</p>}
+  <Tag id={id} class:list={[Tag === 'h1' ? 'text-h1' : 'text-h2', tone === 'light' ? 'text-ink' : 'text-cream']}>{title}</Tag>
+  {intro && <p class:list={['mt-5 max-w-2xl text-lg', tone === 'light' ? 'text-roast' : 'text-cream/85']}>{intro}</p>}
+</div>
