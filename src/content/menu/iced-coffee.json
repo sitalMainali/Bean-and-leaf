@@ -1,0 +1,15 @@
+{
+  "name": "Iced Coffee",
+  "category": "iced",
+  "description": "Espresso with cream and ice cream.",
+  "price": 8.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 450
+}

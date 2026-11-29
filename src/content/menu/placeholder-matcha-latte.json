@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Matcha Latte",
+  "category": "tea",
+  "description": "[PLACEHOLDER] Hot or iced. Confirm whether this is on the menu and the price.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 540
+}

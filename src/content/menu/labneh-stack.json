@@ -1,0 +1,27 @@
+{
+  "name": "Labneh Stack",
+  "category": "breakfast",
+  "description": "Roast pumpkin hummus, smashed avo, labneh, cucumber, cherry tomatoes, mint, za’atar, sourdough toast, pomegranate molasses drizzle.",
+  "price": 24.9,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add a free-range poached egg",
+      "price": 3.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 30
+}

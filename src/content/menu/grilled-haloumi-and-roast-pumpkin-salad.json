@@ -1,0 +1,28 @@
+{
+  "name": "Grilled Haloumi and Roast Pumpkin Salad",
+  "category": "lunch",
+  "description": "Sweet potato, mixed leaves, mint, maple vinaigrette, toasted almonds, balsamic glaze.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Salad",
+      "price": 18.9
+    },
+    {
+      "label": "With chicken",
+      "price": 22.9
+    }
+  ],
+  "addOns": [],
+  "tags": [
+    "V",
+    "GF",
+    "N"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 320
+}

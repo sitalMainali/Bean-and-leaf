@@ -1,0 +1,19 @@
+{
+  "name": "Kids Fresh Juice",
+  "category": "kids",
+  "description": "A smaller serve of any of our fresh juices.",
+  "price": 7,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "VG",
+    "GF",
+    "DF"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 580
+}

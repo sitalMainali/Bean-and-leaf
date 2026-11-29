@@ -1,0 +1,27 @@
+{
+  "name": "Vegan Stack",
+  "category": "breakfast",
+  "description": "Mushroom, sweet potato, capsicum, spinach, Turkish toast, white bean purée, vegan pesto, mixed seeds.",
+  "price": 24.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add a free-range poached egg",
+      "price": 3.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "VG",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 60
+}

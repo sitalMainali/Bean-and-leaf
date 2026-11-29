@@ -1,0 +1,22 @@
+{
+  "name": "Savoury Mince",
+  "category": "breakfast",
+  "description": "Served with a free-range poached egg, grilled haloumi and Turkish toast.",
+  "price": 24.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 80
+}

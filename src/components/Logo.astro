@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/logo-mark.png';
+interface Props {
+  tone?: 'dark' | 'light';
+  size?: 'sm' | 'lg';
+}
+const { tone = 'dark', size = 'sm' } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2.5">
+  <Image src={mark} alt="" width={size === 'lg' ? 64 : 44} height={size === 'lg' ? 64 : 44} densities={[1, 2]} loading="eager" class="shrink-0" />
+  <span class:list={['font-display leading-[0.9] font-extrabold tracking-tight', tone === 'dark' ? 'text-leaf' : 'text-cream', size === 'lg' ? 'text-3xl' : 'text-[1.35rem]']}>
+    The Bean<span class:list={[tone === 'dark' ? 'text-accent-deep' : 'text-leaf-light']}> &amp; </span>Leaf
+    <span class:list={['block font-sans text-[0.62em] font-bold tracking-[0.2em] uppercase', tone === 'dark' ? 'text-roast' : 'text-cream/80']}>Cafe · Cleveland</span>
+  </span>
+</span>

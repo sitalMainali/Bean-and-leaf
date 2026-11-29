@@ -1,0 +1,22 @@
+{
+  "name": "Classic Beef Burger",
+  "category": "lunch",
+  "description": "House-made beef patty, lettuce, tomato, onion, smoky BBQ sauce, aioli, toasted milk bun. Served with chips.",
+  "price": 21.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 210
+}

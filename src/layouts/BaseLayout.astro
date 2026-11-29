@@ -1,0 +1,111 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import Analytics from '../components/Analytics.astro';
+import { getHoursData, getSettings } from '../lib/content';
+import { cafeSchema, breadcrumbSchema } from '../lib/schema';
+import { SITE_URL, absoluteUrl } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** OG image slug in /og/<slug>.png */
+  ogImage?: string;
+  noindex?: boolean;
+  /** Breadcrumb trail for JSON-LD, excluding Home. */
+  breadcrumb?: { name: string; path: string }[];
+  extraSchema?: Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const { title, description, ogImage = 'home', noindex = false, breadcrumb, extraSchema = [], bodyClass = '' } = Astro.props;
+const settings = await getSettings();
+const hours = await getHoursData();
+const path = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '');
+const canonical = SITE_URL + (path === '/' ? '/' : path);
+const fullTitle = title.includes('Bean & Leaf') ? title : `${title} | The Bean & Leaf Cafe, Cleveland`;
+const ogUrl = absoluteUrl(`/og/${ogImage}.png`);
+const schemas = [
+  cafeSchema(settings, hours),
+  ...(breadcrumb ? [breadcrumbSchema([{ name: 'Home', path: '/' }, ...breadcrumb])] : []),
+  ...extraSchema,
+];
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#1f4a2c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Bean & Leaf Cafe" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title} — The Bean & Leaf Cafe, Cleveland QLD`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <Font cssVariable="--ff-display" preload />
+    <Font cssVariable="--ff-body" preload={[{ style: 'normal' }]} />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <Analytics />
+  </head>
+  <body class={bodyClass}>
+    <AnnouncementBar />
+    <Header />
+    <main id="main" tabindex="-1" class="focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <MobileActionBar />
+    <script>
+      // Scroll reveals — progressive enhancement; skipped entirely for reduced motion.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (!reduce && 'IntersectionObserver' in window && els.length) {
+        document.documentElement.classList.add('reveal-ready');
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => {
+          // Anything already on screen shows immediately (no flash).
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight) el.classList.add('is-visible');
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

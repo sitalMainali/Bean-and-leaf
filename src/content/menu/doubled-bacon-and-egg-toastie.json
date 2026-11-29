@@ -1,0 +1,26 @@
+{
+  "name": "Doubled Bacon & Egg Toastie",
+  "category": "breakfast",
+  "description": "On your choice of white, wholemeal, Turkish, sourdough or milk bun. Your choice of sauce: BBQ, tomato ketchup, aioli or tomato relish.",
+  "price": 16.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add cheese",
+      "price": 2
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 100
+}

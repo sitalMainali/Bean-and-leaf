@@ -1,0 +1,17 @@
+{
+  "name": "Fruit Toast (2 slices)",
+  "category": "breakfast",
+  "description": "With your choice of spread: butter, raspberry jam, Vegemite, peanut butter, honey, Nutella, Biscoff or cinnamon butter.",
+  "price": 9.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 160
+}

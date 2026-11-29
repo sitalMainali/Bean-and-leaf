@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Cake of the Day",
+  "category": "cakes",
+  "description": "[PLACEHOLDER] Describe today’s cabinet cake. Replace name, description and price in the CMS.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 340
+}

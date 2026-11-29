@@ -1,0 +1,19 @@
+{
+  "name": "Fresh Juices",
+  "category": "drinks",
+  "description": "Red — apple, carrot, beetroot, ginger. Pink — watermelon, apple, pineapple, mint. Orange — orange, carrot, pineapple, mint. Green — apple, pear, celery, cucumber, mint. Or straight-up freshly squeezed apple or orange.",
+  "price": 9,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "VG",
+    "GF",
+    "DF"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 590
+}

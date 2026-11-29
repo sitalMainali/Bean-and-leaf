@@ -1,0 +1,29 @@
+{
+  "name": "Hot Chips",
+  "category": "lunch",
+  "description": "",
+  "price": null,
+  "variants": [
+    {
+      "label": "Small",
+      "price": 7
+    },
+    {
+      "label": "Large",
+      "price": 10
+    }
+  ],
+  "addOns": [
+    {
+      "label": "Add sauce",
+      "price": 1
+    }
+  ],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 250
+}

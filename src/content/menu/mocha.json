@@ -1,0 +1,24 @@
+{
+  "name": "Mocha",
+  "category": "coffee",
+  "description": "Espresso, chocolate and steamed milk.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Cup",
+      "price": 5
+    },
+    {
+      "label": "Mug",
+      "price": 6
+    }
+  ],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 380
+}

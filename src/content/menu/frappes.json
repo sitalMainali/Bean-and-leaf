@@ -1,0 +1,20 @@
+{
+  "name": "Frappes",
+  "category": "iced",
+  "description": "Fresh fruit (dairy free), coffee, mocha, chocolate or chai.",
+  "price": 9.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add cream",
+      "price": 0.8
+    }
+  ],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 500
+}

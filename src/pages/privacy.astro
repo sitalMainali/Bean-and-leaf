@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSettings } from '../lib/content';
+import { PUBLIC_ANALYTICS_PROVIDER } from 'astro:env/client';
+const s = await getSettings();
+const contact = s.email ? `${s.email} or ${s.phone}` : s.phone;
+const updated = '29 November 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How The Bean & Leaf Cafe in Cleveland QLD collects, uses and protects your personal information."
+  breadcrumb={[{ name: 'Privacy', path: '/privacy' }]}
+>
+  <article class="container-x py-12 sm:py-20">
+    <div class="prose-cafe">
+      <p class="rounded-xl border-2 border-dashed border-accent-deep bg-accent/10 p-4 font-bold text-ink">
+        [OWNER TO REVIEW] This policy is a template based on the Australian Privacy Principles. Please check it reflects how you actually handle information, and consider having it reviewed before launch.
+      </p>
+      <h1 class="mt-8 text-h1">Privacy policy</h1>
+      <p class="text-roast">Last updated {updated}</p>
+
+      <h2 class="mt-10 text-h3">Who we are</h2>
+      <p>This policy explains how {s.name}{s.abn && ` (ABN ${s.abn})`}, {s.streetAddress}, {s.suburb} {s.state} {s.postcode} (“we”, “us”) handles personal information. We follow the Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth) as a matter of good practice.</p>
+
+      <h2 class="mt-10 text-h3">What we collect</h2>
+      <ul class="list-disc space-y-2 pl-6">
+        <li><strong>Catering enquiries:</strong> your name, company, email, phone, event date, number of people, budget and any notes you give us.</li>
+        <li><strong>Contact messages:</strong> your name, email, optional phone number and message.</li>
+        <li><strong>Rewards list:</strong> your email, optional first name, and — only if you tick the SMS box — your mobile number, plus a record of when you gave and confirmed consent.</li>
+        <li><strong>Website use:</strong> {PUBLIC_ANALYTICS_PROVIDER === 'ga4' ? 'Google Analytics collects information such as pages visited, approximate location and device type, using cookies.' : PUBLIC_ANALYTICS_PROVIDER === 'plausible' ? 'Plausible Analytics collects anonymous, aggregated information such as pages visited and device type. It does not use cookies or track you across sites.' : 'we may use privacy-friendly analytics to understand which pages are useful.'}</li>
+      </ul>
+
+      <h2 class="mt-10 text-h3">How we use it</h2>
+      <p>We use your information to reply to you, prepare catering quotes and orders, send you the rewards emails or SMS you asked for, and improve our website. We don’t sell your information.</p>
+
+      <h2 class="mt-10 text-h3">Marketing and the Spam Act</h2>
+      <p>We only send marketing emails or SMS if you have expressly agreed by ticking the consent box and confirming your email address. Every message identifies us and includes a way to unsubscribe (for SMS, reply STOP). We’ll action unsubscribe requests within five working days.</p>
+
+      <h2 class="mt-10 text-h3">Who we share it with</h2>
+      <p>We use trusted service providers to run our website and communications. They may store data outside Australia:</p>
+      <ul class="list-disc space-y-2 pl-6">
+        <li>Vercel (website hosting) — United States</li>
+        <li>Resend (sending form emails) — United States</li>
+        <li>Brevo (rewards email and SMS list) — European Union</li>
+        <li>Cloudflare Turnstile (spam protection on forms) — global</li>
+        {PUBLIC_ANALYTICS_PROVIDER === 'ga4' && <li>Google Analytics — United States</li>}
+        {PUBLIC_ANALYTICS_PROVIDER === 'plausible' && <li>Plausible Analytics — European Union</li>}
+        <li>Google Maps (only if you choose to load the map) — United States</li>
+      </ul>
+
+      <h2 class="mt-10 text-h3">Keeping it safe</h2>
+      <p>We take reasonable steps to protect your information and only keep it as long as we need it. Catering and contact emails are kept in our business inbox; rewards subscribers are removed from our list when they unsubscribe.</p>
+
+      <h2 class="mt-10 text-h3">Access, correction and complaints</h2>
+      <p>You can ask to see or correct the information we hold about you, or make a complaint, by contacting us on {contact}. We’ll respond within 30 days. If you’re not satisfied, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a>.</p>
+    </div>
+  </article>
+</BaseLayout>

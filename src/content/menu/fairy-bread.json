@@ -1,0 +1,17 @@
+{
+  "name": "Fairy Bread",
+  "category": "kids",
+  "description": "1 slice of buttered Texas-cut white bread with sprinkles, cut into 4.",
+  "price": 6,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 560
+}

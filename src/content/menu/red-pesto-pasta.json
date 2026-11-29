@@ -1,0 +1,15 @@
+{
+  "name": "Red Pesto Pasta",
+  "category": "lunch",
+  "description": "Chicken, capsicum, parmesan, spinach, creamy sundried tomato pesto sauce.",
+  "price": 18.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 270
+}

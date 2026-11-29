@@ -1,0 +1,312 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Price from '../components/Price.astro';
+import DietaryTags from '../components/DietaryTags.astro';
+import RewardsForm from '../components/forms/RewardsForm.astro';
+import {
+  getHome,
+  getHoursData,
+  getSettings,
+  getMenu,
+  getSeasonal,
+  getGallery,
+  getReviews,
+  getRewards,
+  getSpecials,
+  resolveImage,
+  formatPrice,
+} from '../lib/content';
+import { fullAddress } from '../lib/site';
+import { DAY_KEYS, formatTime } from '../lib/hours';
+
+const home = await getHome();
+const hours = await getHoursData();
+const settings = await getSettings();
+const menu = await getMenu();
+const seasonal = await getSeasonal();
+const gallery = await getGallery();
+const reviews = await getReviews();
+const rewards = await getRewards();
+const specials = await getSpecials();
+
+const signature = menu.filter((m) => m.signature).slice(0, 6);
+const seasonalItems = seasonal?.enabled ? seasonal.items.map((slug) => menu.find((m) => m.slug === slug)).filter((m) => !!m) : [];
+const directions = settings.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(settings))}`;
+
+const GALLERY_SHOTS = [
+  'PHOTO: iced latte in hand at an alfresco table, morning light',
+  'PHOTO: barista pouring latte art, close-up, side light',
+  'PHOTO: dog under a table with a water bowl, alfresco',
+  'PHOTO: corn fritter stack, overhead, natural light',
+  'PHOTO: cake cabinet, straight on, warm light',
+  'PHOTO: friends sharing breakfast, candid, wide',
+];
+const galleryTiles = [
+  ...gallery.map((g) => ({ src: g.src, alt: g.alt, shot: g.title })),
+  ...GALLERY_SHOTS.map((shot) => ({ src: undefined, alt: '', shot })),
+].slice(0, Math.max(6, gallery.length));
+const coffeePrices = menu
+  .filter((m) => m.category === 'coffee' && !m.placeholder)
+  .flatMap((m) => [m.price, ...m.variants.map((v) => v.price)])
+  .filter((p): p is number => p != null && p >= 2);
+const coffeeFrom = coffeePrices.length ? Math.min(...coffeePrices) : null;
+const openTimes = DAY_KEYS.filter((k) => !hours[k].closed).map((k) => hours[k].open).sort();
+const openFrom = openTimes[0] ? formatTime(openTimes[0]) : null;
+const marquee = ['All-day breakfast', 'Dog friendly', 'Vegan & GF options', 'Wolff specialty coffee', 'Cold press', 'Opposite the Cleveland Markets', '80 seats inside & out'];
+---
+
+<BaseLayout
+  title="The Bean & Leaf Cafe | Specialty Coffee & All-Day Breakfast in Cleveland QLD"
+  description="Dog-friendly cafe on Bloomfield St, Cleveland — Wolff specialty coffee, cold press, all-day breakfast, lunch, vegan & gluten-free options and office catering. Open from 6am daily."
+  ogImage="home"
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden" aria-labelledby="hero-title">
+    <div class="container-x grid items-center gap-10 pt-8 pb-14 sm:pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-16 lg:pb-24">
+      <div class="lg:col-span-7">
+        {home.heroEyebrow && <p class="eyebrow text-accent-deep">{home.heroEyebrow}</p>}
+        <h1 id="hero-title" class="mt-4 text-display text-ink">{home.heroHeadline}</h1>
+        <p class="mt-6 max-w-xl text-xl leading-relaxed text-roast">{home.promise}</p>
+        <OpenStatus hours={hours} class="mt-7" />
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/menu" class="btn btn-primary">See the menu</a>
+          <a href={directions} class="btn btn-outline" data-track="Get directions" rel="noopener">Get directions</a>
+          <a href="/catering" class="btn btn-outline">Catering</a>
+        </div>
+      </div>
+      <div class="relative lg:col-span-5">
+        {home.heroVideo ? (
+          <div class="overflow-hidden rounded-[2rem] bg-oat" style="aspect-ratio:4/5">
+            <video class="h-full w-full object-cover" muted loop playsinline preload="none" data-hero-video poster="" aria-label={home.heroImageAlt || 'Video of the cafe'}>
+              <source src={home.heroVideo} type="video/mp4" />
+            </video>
+          </div>
+        ) : (
+          <Photo
+            src={resolveImage(home.heroImage)}
+            alt={home.heroImageAlt}
+            shot="PHOTO: hero — signature breakfast and coffee on an alfresco table, morning light"
+            aspect="4/5"
+            class="!rounded-[2rem] shadow-[0_30px_60px_-30px_rgb(30_26_23/0.45)]"
+            imgClass="object-[72%_50%]"
+            widths={[480, 720, 960, 1350]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            priority
+          />
+        )}
+        <div class="absolute -bottom-6 -left-3 flex h-32 w-32 items-center justify-center rounded-full bg-accent p-3 text-center font-display text-[0.95rem] leading-tight font-extrabold text-ink shadow-xl sm:-left-6 sm:h-36 sm:w-36 sm:text-base" aria-hidden="true">
+          <span class="rotate-[-8deg]">Wolff<br />specialty<br />coffee</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="on-dark overflow-hidden border-y border-ink bg-leaf py-4 text-cream" aria-label="What we’re about">
+    <ul class="sr-only">{marquee.map((m) => <li>{m}</li>)}</ul>
+    <div class="marquee flex w-max gap-10 font-display text-2xl font-bold whitespace-nowrap sm:text-3xl" aria-hidden="true">
+      {[0, 1].map(() => marquee.map((m) => <span class="flex items-center gap-10">{m}<span class="text-leaf-light">✺</span></span>))}
+    </div>
+  </div>
+
+  {specials.length > 0 && (
+    <section class="container-x pt-16" aria-labelledby="specials-title">
+      <div class="rounded-[var(--radius-card)] bg-oat p-6 sm:p-8" data-reveal>
+        <h2 id="specials-title" class="text-h3">Today’s specials</h2>
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+          {specials.map((s) => (
+            <li class="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3">
+              <span><span class="font-bold">{s.title}</span>{s.description && <span class="block text-roast">{s.description}</span>}</span>
+              {s.price != null && <span class="font-display text-xl font-bold">${formatPrice(s.price)}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- SIGNATURE DISHES -->
+  <section class="container-x py-20 sm:py-28" aria-labelledby="signature-title">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading id="signature-title" eyebrow="Cooked by a chef" title="Signature plates." intro="Everything on our menu is served all day. These are the ones regulars come back for." />
+      <a href="/menu" class="btn btn-outline">Full menu <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="-mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {signature.map((item, i) => (
+        <li class="w-[82%] shrink-0 snap-start sm:w-auto" data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+          <article class="hover-lift img-zoom flex h-full flex-col">
+            <Photo src={item.photo} alt={item.photoAlt} shot={`PHOTO: ${item.name.toLowerCase()}, overhead, natural light`} aspect="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 82vw" />
+            <div class="mt-4 flex items-start justify-between gap-4">
+              <h3 class="text-h3">{item.name}</h3>
+              <Price price={item.price} variants={item.variants} placeholder={item.placeholder} class="pt-1" />
+            </div>
+            <p class="mt-2 line-clamp-3 text-roast">{item.description}</p>
+            <div class="mt-3"><DietaryTags tags={item.tags} /></div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- SEASONAL / ICED -->
+  {seasonal?.enabled && (
+    <section class="bg-accent text-ink" aria-labelledby="seasonal-title">
+      <div class="container-x grid gap-10 py-20 sm:py-24 lg:grid-cols-2 lg:items-center">
+        <div data-reveal>
+          <p class="eyebrow">{seasonal.eyebrow}</p>
+          <h2 id="seasonal-title" class="mt-3 text-h1">{seasonal.title}</h2>
+          <p class="mt-5 max-w-lg text-lg">{seasonal.blurb}</p>
+          <a href="/menu#iced" class="btn btn-dark mt-8">See iced &amp; cold drinks</a>
+        </div>
+        <ul class="divide-y-2 divide-ink/80 border-y-2 border-ink/80" data-reveal style="--reveal-delay:120ms">
+          {seasonalItems.map((m) => (
+            <li class="flex items-baseline justify-between gap-6 py-4">
+              <span>
+                <span class="font-display text-2xl font-bold">{m.name}</span>
+                {m.description && <span class="block text-[1.05rem]">{m.description}</span>}
+              </span>
+              {m.price != null ? (
+                <span class="font-display text-2xl font-bold">${formatPrice(m.price)}</span>
+              ) : m.variants.length ? (
+                <span class="font-display text-2xl font-bold whitespace-nowrap">from ${formatPrice(Math.min(...m.variants.map((v) => v.price ?? Infinity)))}</span>
+              ) : (
+                <span class="text-sm font-bold">Price TBC</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- COFFEE STORY -->
+  <section class="on-dark bg-ink text-cream" aria-labelledby="coffee-title">
+    <div class="container-x grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2">
+      <div class="order-2 lg:order-1" data-reveal>
+        <Photo src={resolveImage(home.coffeeImage)} alt={home.coffeeImageAlt} shot="PHOTO: barista pulling a Wolff espresso shot, close-up, side light" aspect="1/1" class="!bg-cream/10 !text-cream/80 !border-cream/30" />
+      </div>
+      <div class="order-1 lg:order-2" data-reveal>
+        <p class="eyebrow text-leaf-light">The coffee</p>
+        <h2 id="coffee-title" class="mt-3 text-h2 text-cream">{home.coffeeTitle}</h2>
+        <p class="mt-6 text-lg text-cream/85">{home.coffeeBody}</p>
+        <dl class="mt-8 grid grid-cols-2 gap-6 border-t border-cream/20 pt-6">
+          <div><dt class="text-cream/70">Roaster</dt><dd class="font-display text-2xl font-bold">Wolff Coffee Roasters</dd></div>
+          {coffeeFrom != null && <div><dt class="text-cream/70">Coffee from</dt><dd class="font-display text-2xl font-bold">${formatPrice(coffeeFrom)}{openFrom && ` · ${openFrom} daily`}</dd></div>}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOGS + MARKETS -->
+  <section class="container-x grid gap-8 py-20 sm:py-28 md:grid-cols-2" aria-label="Dogs and Sunday markets">
+    <article class="flex flex-col rounded-[var(--radius-card)] bg-sage p-6 sm:p-8" data-reveal>
+      <Photo src={resolveImage(home.dogsImage)} alt={home.dogsImageAlt} shot="PHOTO: happy dog at an alfresco table with a water bowl" aspect="3/2" />
+      <p class="eyebrow mt-8 text-leaf">Dog friendly cafe, Cleveland</p>
+      <h2 class="mt-2 text-h2">{home.dogsTitle}</h2>
+      <p class="mt-4 text-lg text-roast">{home.dogsBody}</p>
+      <a href="/visit#dogs" class="mt-6 font-bold text-leaf underline">Our dog-friendly policy</a>
+    </article>
+    <article class="flex flex-col rounded-[var(--radius-card)] bg-oat p-6 sm:p-8" data-reveal style="--reveal-delay:100ms">
+      <Photo src={resolveImage(home.marketsImage)} alt={home.marketsImageAlt} shot="PHOTO: Cleveland Markets across the road on a Sunday morning, from the cafe" aspect="3/2" />
+      <p class="eyebrow mt-8 text-accent-deep">Sundays 7am–1pm</p>
+      <h2 class="mt-2 text-h2">{home.marketsTitle}</h2>
+      <p class="mt-4 text-lg text-roast">{home.marketsBody}</p>
+      <a href="/visit#markets" class="mt-6 font-bold text-accent-deep underline">Market-morning tips</a>
+    </article>
+  </section>
+
+  <!-- PHOTO GRID -->
+  <section class="container-x" aria-labelledby="gallery-title">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading id="gallery-title" eyebrow={`@${settings.instagram}`} title="Seen at the Bean." />
+      <a href={`https://www.instagram.com/${settings.instagram}/`} rel="noopener" class="btn btn-outline">Follow on Instagram</a>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      {galleryTiles.map((t, i) => (
+        <li class="img-zoom" data-reveal style={`--reveal-delay:${(i % 3) * 60}ms`}>
+          <Photo src={t.src} alt={t.alt} shot={t.shot} aspect="1/1" sizes="(min-width: 1024px) 33vw, 50vw" widths={[320, 480, 640, 800]} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- REVIEWS -->
+  {reviews.length > 0 && (
+    <section class="container-x py-20 sm:py-28" aria-labelledby="reviews-title">
+      <SectionHeading id="reviews-title" eyebrow="Reviews" title="Locals say it best." />
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {reviews.slice(0, 3).map((r, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <figure class="flex h-full flex-col rounded-[var(--radius-card)] bg-white p-7 ring-1 ring-ink/10">
+              <p class="text-accent" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}<span class="text-ink/20">{'★'.repeat(5 - r.rating)}</span></p>
+              <blockquote class="mt-4 flex-1 text-lg leading-relaxed">“{r.quote}”</blockquote>
+              <figcaption class="mt-6 flex items-center justify-between gap-3 border-t border-ink/10 pt-4">
+                <span class="font-bold">{r.author}</span>
+                {(r.url || settings.googleReviewsUrl) && <a href={r.url || settings.googleReviewsUrl!} rel="noopener" class="text-sm font-bold text-accent-deep underline">Read on Google</a>}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- CATERING TEASER -->
+  <section class="container-x" aria-labelledby="catering-teaser-title">
+    <div class="on-dark grid gap-8 rounded-[2rem] bg-leaf p-8 text-cream sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center" data-reveal>
+      <div>
+        <p class="eyebrow text-leaf-light">Catering Cleveland</p>
+        <h2 id="catering-teaser-title" class="mt-3 text-h2 text-cream">Morning tea for the office? Sorted.</h2>
+        <p class="mt-4 max-w-xl text-lg text-cream/85">Platters, morning teas and coffee runs for Council teams, Bloomfield St offices and local events — made fresh in our kitchen.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="/catering#enquiry" class="btn btn-primary">Get a catering quote</a>
+        <a href={`tel:${settings.phoneE164}`} data-track="Call" class="btn btn-outline-light">Call {settings.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REWARDS -->
+  <section id="join" class="container-x pt-20 sm:pt-28" aria-labelledby="rewards-title">
+    <div class="grid gap-10 rounded-[2rem] bg-oat p-6 sm:p-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow text-accent-deep">Rewards</p>
+        <h2 id="rewards-title" class="mt-3 text-h2">{rewards.headline}</h2>
+        <p class="mt-5 text-lg text-roast">{rewards.offer}</p>
+      </div>
+      <div data-reveal style="--reveal-delay:100ms">
+        <RewardsForm id="home-rewards" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee {
+      animation: marquee 38s linear infinite;
+    }
+    .marquee:hover {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+<script>
+  // Hero video plays only when motion is OK and data-saver is off.
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  if (v && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !nav.connection?.saveData) {
+    v.preload = 'auto';
+    v.autoplay = true;
+    v.play().catch(() => {});
+  }
+</script>

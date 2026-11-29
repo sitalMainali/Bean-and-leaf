@@ -1,0 +1,22 @@
+{
+  "name": "Milkshakes",
+  "category": "drinks",
+  "description": "Choc, strawberry, vanilla, banana, caramel or coffee.",
+  "price": 8,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Make it a thick shake",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 600
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Mediterranean Salad",
+  "category": "lunch",
+  "description": "Mixed leaves, red onion, capsicum, carrot, cucumber, tomato, olives, feta, house French vinaigrette.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Salad",
+      "price": 18.9
+    },
+    {
+      "label": "With chicken",
+      "price": 22.9
+    }
+  ],
+  "addOns": [],
+  "tags": [
+    "V",
+    "GF"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 330
+}

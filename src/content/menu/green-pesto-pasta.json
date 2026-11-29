@@ -1,0 +1,15 @@
+{
+  "name": "Green Pesto Pasta",
+  "category": "lunch",
+  "description": "Chicken, sundried tomato, parmesan, spinach, creamy basil pesto sauce.",
+  "price": 18.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 280
+}

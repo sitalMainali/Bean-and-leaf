@@ -1,0 +1,40 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'date' | 'number' | 'textarea' | 'select';
+  required?: boolean;
+  hint?: string;
+  autocomplete?: string;
+  inputmode?: 'text' | 'email' | 'tel' | 'numeric' | 'decimal';
+  min?: string | number;
+  max?: string | number;
+  placeholder?: string;
+  options?: string[];
+  rows?: number;
+  class?: string;
+  formId: string;
+}
+const { name, label, type = 'text', required = false, hint, autocomplete, inputmode, min, max, placeholder, options = [], rows = 5, class: cls = '', formId } = Astro.props;
+const id = `${formId}-${name}`;
+const describedBy = [hint ? `${id}-hint` : null, `${id}-error`].filter(Boolean).join(' ');
+---
+
+<div class={cls} data-field={name}>
+  <label for={id} class="field-label">
+    {label}
+    {required ? <span class="text-accent-deep" aria-hidden="true"> *</span> : <span class="font-normal text-roast"> (optional)</span>}
+  </label>
+  {type === 'textarea' ? (
+    <textarea id={id} name={name} rows={rows} class="field" required={required} aria-describedby={describedBy} placeholder={placeholder} maxlength={5000} />
+  ) : type === 'select' ? (
+    <select id={id} name={name} class="field" required={required} aria-describedby={describedBy}>
+      <option value="">Choose…</option>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  ) : (
+    <input id={id} name={name} type={type} class="field" required={required} autocomplete={autocomplete} inputmode={inputmode} min={min} max={max} placeholder={placeholder} aria-describedby={describedBy} />
+  )}
+  {hint && <p id={`${id}-hint`} class="field-hint">{hint}</p>}
+  <p id={`${id}-error`} class="field-error" data-error-for={name} hidden></p>
+</div>

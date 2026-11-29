@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Summer Iced Special",
+  "category": "iced",
+  "description": "[PLACEHOLDER] New seasonal iced drink (e.g. iced matcha, brown sugar latte). Replace in the CMS with the real drink and price.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 520
+}

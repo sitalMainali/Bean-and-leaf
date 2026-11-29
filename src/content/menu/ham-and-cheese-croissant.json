@@ -1,0 +1,15 @@
+{
+  "name": "Ham & Cheese Croissant",
+  "category": "breakfast",
+  "description": "Warm croissant with ham and cheese.",
+  "price": 9.9,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 170
+}

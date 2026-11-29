@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSettings } from '../../lib/content';
+const s = await getSettings();
+---
+
+<BaseLayout title="You’re on the list" description="Thanks for confirming your subscription to The Bean & Leaf Cafe." noindex ogImage="rewards">
+  <section class="container-x py-20 sm:py-28">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-accent-deep">Confirmed</p>
+      <h1 class="mt-3 text-h1">You’re in. Coffee’s on us.</h1>
+      <p class="mt-6 text-xl text-roast">Thanks for confirming. Your free coffee voucher is on its way to your inbox — show it at the counter next time you’re on Bloomfield St.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/menu" class="btn btn-primary">See the menu</a>
+        <a href="/visit" class="btn btn-outline">Hours &amp; directions</a>
+      </div>
+      <p class="mt-10 text-roast">Didn’t mean to sign up? Every email has an unsubscribe link, or call us on {s.phone}.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+/**
+ * Click-to-load Google Map. The iframe (≈1MB of Google scripts) only loads when someone asks
+ * for it, which keeps the page fast. No API key needed. Without JS, it's a plain link.
+ */
+interface Props {
+  query: string;
+  directionsUrl: string;
+  label: string;
+}
+const { query, directionsUrl, label } = Astro.props;
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=17&output=embed`;
+---
+
+<div class="relative overflow-hidden rounded-[var(--radius-card)] bg-sage ring-1 ring-ink/10" style="aspect-ratio:4/3" data-map data-src={embed} data-title={`Map showing ${label}`}>
+  <div class="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center" data-map-placeholder>
+    <svg aria-hidden="true" class="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#1f4a2c" stroke-width="10" stroke-linecap="round" opacity=".25">
+        <path d="M-10 120 L410 150" /><path d="M120 -10 L160 310" /><path d="M260 -10 L300 310" /><path d="M-10 240 L410 215" />
+      </g>
+    </svg>
+    <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent shadow-lg" aria-hidden="true">
+      <svg class="h-8 w-8 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    </span>
+    <p class="relative font-display text-2xl font-bold">{label}</p>
+    <div class="relative flex flex-wrap justify-center gap-3">
+      <button type="button" class="btn btn-dark" data-map-load hidden>Show interactive map</button>
+      <a href={directionsUrl} rel="noopener" class="btn btn-primary" data-track="Get directions">Open in Google Maps</a>
+    </div>
+    <p class="relative text-sm text-roast" data-map-note hidden>Loads a map from Google.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-map-load]')!;
+    box.querySelector<HTMLElement>('[data-map-note]')!.hidden = false;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.src!;
+      f.title = box.dataset.title!;
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'absolute inset-0 h-full w-full border-0';
+      box.appendChild(f);
+      box.querySelector<HTMLElement>('[data-map-placeholder]')!.hidden = true;
+      f.focus();
+    });
+  });
+</script>

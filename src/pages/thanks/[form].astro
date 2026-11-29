@@ -1,0 +1,38 @@
+---
+/**
+ * Landing pages after a form is submitted without JavaScript (/thanks/catering, /thanks/contact, /thanks/rewards).
+ * Prerendered, so the right message shows with or without JS.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSettings } from '../../lib/content';
+
+export function getStaticPaths() {
+  return [
+    { params: { form: 'catering' }, props: { title: 'Thanks — your enquiry is in.', body: 'We’ve emailed you a copy and we’ll be in touch within one business day.', event: 'Catering enquiry sent' } },
+    { params: { form: 'contact' }, props: { title: 'Thanks — message sent.', body: 'We’ll get back to you as soon as we can.', event: 'Contact message sent' } },
+    { params: { form: 'rewards' }, props: { title: 'Nearly there — check your inbox.', body: 'Tap the confirmation link in the email we just sent to join the list and get your free coffee voucher. Check your spam folder if it hasn’t arrived in a few minutes.', event: 'Joined rewards' } },
+  ];
+}
+const { title, body, event } = Astro.props;
+const s = await getSettings();
+---
+
+<BaseLayout title="Thank you" description="Thanks for getting in touch with The Bean & Leaf Cafe, Cleveland." noindex>
+  <section class="container-x py-20 sm:py-28">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-accent-deep">Sent</p>
+      <h1 class="mt-3 text-h1">{title}</h1>
+      <p class="mt-6 text-xl text-roast">{body} If it’s urgent, please call us on {s.phone}.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary">Back to home</a>
+        <a href="/menu" class="btn btn-outline">See the menu</a>
+      </div>
+    </div>
+  </section>
+  <div data-thanks-event={event} hidden></div>
+</BaseLayout>
+
+<script>
+  const ev = document.querySelector<HTMLElement>('[data-thanks-event]')?.dataset.thanksEvent;
+  if (ev) window.baTrack?.(ev);
+</script>

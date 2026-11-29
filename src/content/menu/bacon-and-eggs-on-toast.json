@@ -1,0 +1,22 @@
+{
+  "name": "Bacon & Eggs on Toast",
+  "category": "breakfast",
+  "description": "2 bacon rashers, 2 free-range eggs your way, 2 slices of toast.",
+  "price": 23,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 20
+}

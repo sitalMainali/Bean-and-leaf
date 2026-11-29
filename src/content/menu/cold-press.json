@@ -1,0 +1,24 @@
+{
+  "name": "Cold Press",
+  "category": "iced",
+  "description": "Slow-steeped cold brew coffee — smooth, low-acid and refreshing.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Regular",
+      "price": 6
+    },
+    {
+      "label": "Large",
+      "price": 7
+    }
+  ],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 490
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Grilled Chicken Burger",
+  "category": "lunch",
+  "description": "Grilled tenderloins, lettuce, tomato, onion, aioli, tomato relish, toasted milk bun. Served with chips.",
+  "price": 21.5,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 220
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Chicken Fajita Bowl",
+  "category": "lunch",
+  "description": "Smoky fajita chicken, rice, rainbow salad, cheese, avo, light sour cream, spring onion.",
+  "price": 21.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "GF"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 290
+}

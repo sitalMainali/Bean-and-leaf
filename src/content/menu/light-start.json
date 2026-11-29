@@ -1,0 +1,27 @@
+{
+  "name": "Light Start",
+  "category": "breakfast",
+  "description": "Turkish toast, smashed avo, cherry tomatoes, herbed feta.",
+  "price": 19.9,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Add a free-range poached egg",
+      "price": 3.9
+    },
+    {
+      "label": "Gluten-free option",
+      "price": 2
+    }
+  ],
+  "tags": [
+    "V",
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 70
+}

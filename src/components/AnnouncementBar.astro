@@ -1,0 +1,30 @@
+---
+import { getActiveAnnouncement } from '../lib/content';
+const a = await getActiveAnnouncement();
+---
+
+{a && (
+  <div
+    data-announcement
+    data-start={a.startDate ?? ''}
+    data-end={a.endDate ?? ''}
+    class:list={['relative z-40 text-center text-[0.95rem] font-bold', a.tone === 'alert' ? 'bg-accent text-ink' : 'bg-leaf text-cream on-dark']}
+  >
+    <p class="container-x py-2.5">
+      <span>{a.message}</span>
+      {a.linkText && a.linkUrl && (
+        <a href={a.linkUrl} class="ml-2 whitespace-nowrap underline">{a.linkText} <span aria-hidden="true">→</span></a>
+      )}
+    </p>
+  </div>
+)}
+
+<script>
+  // Hide a scheduled announcement outside its date window, even before the next rebuild.
+  const bar = document.querySelector<HTMLElement>('[data-announcement]');
+  if (bar) {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Brisbane' }).format(new Date());
+    const { start, end } = bar.dataset;
+    if ((start && today < start) || (end && today > end)) bar.hidden = true;
+  }
+</script>

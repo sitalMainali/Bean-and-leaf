@@ -1,0 +1,22 @@
+{
+  "name": "Big Bean and Leaf Breaky",
+  "category": "breakfast",
+  "description": "Bacon, free-range eggs your way, spinach, chipolatas, mushrooms, cherry tomatoes, haloumi, hash brown, Turkish toast, house-made tomato relish.",
+  "price": 30,
+  "variants": [],
+  "addOns": [
+    {
+      "label": "Gluten-free option",
+      "price": 1
+    }
+  ],
+  "tags": [
+    "GFO"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 10
+}

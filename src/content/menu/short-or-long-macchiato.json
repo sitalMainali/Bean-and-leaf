@@ -1,0 +1,15 @@
+{
+  "name": "Short or Long Macchiato",
+  "category": "coffee",
+  "description": "",
+  "price": 4,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 390
+}

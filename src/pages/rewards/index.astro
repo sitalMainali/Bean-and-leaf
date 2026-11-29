@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RewardsForm from '../../components/forms/RewardsForm.astro';
+import { getRewards } from '../../lib/content';
+const r = await getRewards();
+---
+
+<BaseLayout
+  title="Rewards — Free Coffee When You Join"
+  description="Join The Bean & Leaf list and get a free coffee at our Cleveland cafe, plus first word on specials, new menu items and events. Unsubscribe any time."
+  ogImage="rewards"
+  breadcrumb={[{ name: 'Rewards', path: '/rewards' }]}
+>
+  <section class="container-x grid gap-12 pt-10 pb-8 sm:pt-16 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow text-accent-deep">Bean &amp; Leaf rewards</p>
+      <h1 class="mt-3 text-h1">{r.headline}</h1>
+      <p class="mt-6 text-xl text-roast">{r.offer}</p>
+      <h2 class="mt-10 text-h3">What you’ll get</h2>
+      <ul class="mt-4 space-y-3">
+        {r.whatYouGet.map((w) => (
+          <li class="flex gap-3 text-lg">
+            <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leaf text-sm text-cream" aria-hidden="true">✓</span>
+            {w}
+          </li>
+        ))}
+      </ul>
+      <h2 class="mt-10 text-h3">How it works</h2>
+      <ol class="mt-4 space-y-3 text-lg">
+        <li><strong>1.</strong> Pop in your email and tick the box.</li>
+        <li><strong>2.</strong> Click the confirmation link we email you.</li>
+        <li><strong>3.</strong> Show your voucher at the counter — enjoy.</li>
+      </ol>
+      {r.terms && <p class="mt-10 text-sm text-roast">{r.terms}</p>}
+    </div>
+    <div id="join" class="scroll-mt-24">
+      <div class="rounded-[2rem] bg-oat p-6 sm:p-10 lg:sticky lg:top-28">
+        <h2 class="text-h3">Sign me up</h2>
+        <div class="mt-6"><RewardsForm id="rewards-page-form" /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

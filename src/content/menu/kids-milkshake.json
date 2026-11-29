@@ -1,0 +1,17 @@
+{
+  "name": "Kids Milkshake",
+  "category": "kids",
+  "description": "Choc, strawberry, vanilla, banana, caramel.",
+  "price": 6.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [
+    "V"
+  ],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 570
+}

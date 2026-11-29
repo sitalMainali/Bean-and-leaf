@@ -1,0 +1,15 @@
+{
+  "name": "Iced Latte",
+  "category": "iced",
+  "description": "Espresso, milk and ice.",
+  "price": 8.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 460
+}

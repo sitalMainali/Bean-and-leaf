@@ -1,0 +1,56 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { getRewards, getSettings } from '../../lib/content';
+interface Props {
+  id?: string;
+  dark?: boolean;
+}
+const { id = 'rewards-form', dark = false } = Astro.props;
+const rewards = await getRewards();
+const s = await getSettings();
+const identity = `${s.name}, ${s.streetAddress}, ${s.suburb} ${s.state} ${s.postcode}${s.abn ? ` (ABN ${s.abn})` : ''}`;
+---
+
+<FormShell
+  kind="rewards"
+  id={id}
+  submitLabel="Join & get my free coffee"
+  trackEvent="Joined rewards"
+  successTitle="Nearly there — check your inbox."
+  successBody="We’ve sent you an email. Tap the confirmation link inside to join the list, and we’ll send your free coffee voucher. (Check your spam folder if it’s not there in a few minutes.)"
+  phone={s.phone}
+  dark={dark}
+>
+  <div class:list={['grid gap-5 sm:grid-cols-2', dark && '[&_.field-label]:text-cream [&_.field-hint]:text-cream/80 [&_.field-error]:text-leaf-light']}>
+    <Field formId={id} name="firstName" label="First name" autocomplete="given-name" />
+    <Field formId={id} name="email" label="Email" type="email" required autocomplete="email" inputmode="email" />
+    <Field formId={id} name="mobile" label="Mobile" type="tel" autocomplete="tel" inputmode="tel" hint="Only if you’d like SMS offers too." class="sm:col-span-2" />
+  </div>
+
+  <fieldset class="mt-6 space-y-4">
+    <legend class="sr-only">Your consent</legend>
+    <div data-field="consent">
+      <label class:list={['flex cursor-pointer items-start gap-3 rounded-xl p-3 ring-1', dark ? 'bg-cream/10 ring-cream/25' : 'bg-white ring-ink/15']}>
+        <input type="checkbox" name="consent" required class="mt-1 h-6 w-6 shrink-0 accent-leaf" aria-describedby={`${id}-consent-error ${id}-consent-what`} />
+        <span>
+          <span class="font-bold">Yes, email me.</span> I agree to receive marketing emails from {s.name}.
+          <span id={`${id}-consent-what`} class:list={['mt-1 block text-[0.95rem]', dark ? 'text-cream/85' : 'text-roast']}>
+            You’ll get: {rewards.whatYouGet.filter((w) => !/sms/i.test(w)).join('; ').toLowerCase()}. Unsubscribe any time with one click.
+          </span>
+        </span>
+      </label>
+      <p id={`${id}-consent-error`} class:list={['field-error', dark && 'text-leaf-light']} data-error-for="consent" hidden></p>
+    </div>
+    <div>
+      <label class:list={['flex cursor-pointer items-start gap-3 rounded-xl p-3 ring-1', dark ? 'bg-cream/10 ring-cream/25' : 'bg-white ring-ink/15']}>
+        <input type="checkbox" name="smsConsent" class="mt-1 h-6 w-6 shrink-0 accent-leaf" />
+        <span><span class="font-bold">SMS too (optional).</span> Text me occasional offers. Reply STOP to opt out at any time.</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <p class:list={['mt-4 text-sm', dark ? 'text-cream/80' : 'text-roast']}>
+    We’ll email you a link to confirm. Messages are sent by {identity}. See our <a href="/privacy" class="underline">privacy policy</a>.
+  </p>
+</FormShell>

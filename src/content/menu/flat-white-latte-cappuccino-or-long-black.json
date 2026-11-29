@@ -1,0 +1,24 @@
+{
+  "name": "Flat White, Latte, Cappuccino or Long Black",
+  "category": "coffee",
+  "description": "Specialty espresso. Dine-in price; takeaway prices may vary.",
+  "price": null,
+  "variants": [
+    {
+      "label": "Cup",
+      "price": 5
+    },
+    {
+      "label": "Mug",
+      "price": 6
+    }
+  ],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": false,
+  "order": 370
+}

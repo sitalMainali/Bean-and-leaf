@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormShell from '../components/forms/FormShell.astro';
+import Field from '../components/forms/Field.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { getHoursData, getSettings } from '../lib/content';
+import { fullAddress } from '../lib/site';
+
+const s = await getSettings();
+const hours = await getHoursData();
+const directions = s.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(s))}`;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact The Bean & Leaf Cafe, Shop 1, 115 Bloomfield St, Cleveland QLD. Call (07) 3821 0006, send us a message, or find us on Instagram @beanandleafcafe."
+  ogImage="contact"
+  breadcrumb={[{ name: 'Contact', path: '/contact' }]}
+>
+  <section class="container-x grid gap-12 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow text-accent-deep">Contact</p>
+      <h1 class="mt-3 text-h1">Say hello.</h1>
+      <p class="mt-6 text-xl text-roast">The quickest way to reach us is to call during opening hours. For anything else, send a message and we’ll get back to you.</p>
+      <OpenStatus hours={hours} class="mt-6" />
+      <ul class="mt-10 space-y-6 text-lg">
+        <li>
+          <p class="eyebrow text-roast">Phone</p>
+          <a href={`tel:${s.phoneE164}`} class="font-display text-3xl font-bold text-ink underline decoration-accent decoration-4 underline-offset-8" data-track="Call">{s.phone}</a>
+        </li>
+        {s.email && (
+          <li>
+            <p class="eyebrow text-roast">Email</p>
+            <a href={`mailto:${s.email}`} class="font-bold text-accent-deep underline">{s.email}</a>
+          </li>
+        )}
+        <li>
+          <p class="eyebrow text-roast">Address</p>
+          <address class="not-italic">{s.streetAddress}, {s.suburb} {s.state} {s.postcode}</address>
+          <a href={directions} rel="noopener" class="font-bold text-accent-deep underline" data-track="Get directions">Get directions</a>
+        </li>
+        <li>
+          <p class="eyebrow text-roast">Social</p>
+          <p class="flex flex-wrap gap-x-6 gap-y-2">
+            {s.instagram && <a href={`https://www.instagram.com/${s.instagram}/`} rel="noopener" class="font-bold text-accent-deep underline">Instagram @{s.instagram}</a>}
+            {s.facebookUrl && <a href={s.facebookUrl} rel="noopener" class="font-bold text-accent-deep underline">Facebook</a>}
+          </p>
+        </li>
+      </ul>
+      <p class="mt-10 rounded-[var(--radius-card)] bg-sage p-5">Planning an office morning tea or event? Use our <a href="/catering#enquiry" class="font-bold text-leaf underline">catering enquiry form</a> so we get all the details.</p>
+    </div>
+    <div id="message" class="scroll-mt-24">
+      <div class="rounded-[2rem] bg-white p-6 ring-1 ring-ink/10 sm:p-10">
+        <h2 class="text-h3">Send a message</h2>
+        <div class="mt-6">
+          <FormShell
+            kind="contact"
+            id="contact-form"
+            submitLabel="Send message"
+            trackEvent="Contact message sent"
+            successTitle="Thanks — message sent."
+            successBody="We’ll get back to you as soon as we can. For anything urgent, please call."
+            phone={s.phone}
+          >
+            <div class="grid gap-5">
+              <Field formId="contact-form" name="name" label="Your name" required autocomplete="name" />
+              <Field formId="contact-form" name="email" label="Email" type="email" required autocomplete="email" inputmode="email" />
+              <Field formId="contact-form" name="phone" label="Phone" type="tel" autocomplete="tel" inputmode="tel" />
+              <Field formId="contact-form" name="message" label="Message" type="textarea" required />
+            </div>
+          </FormShell>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

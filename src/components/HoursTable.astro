@@ -1,0 +1,44 @@
+---
+import { DAY_KEYS, DAY_LABELS, formatTime, upcomingExceptions, type HoursData } from '../lib/hours';
+interface Props {
+  hours: HoursData;
+}
+const { hours } = Astro.props;
+const exceptions = upcomingExceptions(hours).slice(0, 6);
+const prettyDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+---
+
+<table class="w-full text-left text-lg" data-hours-table>
+  <caption class="sr-only">Opening hours (Brisbane time)</caption>
+  <thead class="sr-only">
+    <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+  </thead>
+  <tbody>
+    {DAY_KEYS.map((k) => (
+      <tr class="border-b border-ink/12 data-[today]:font-bold" data-day={k}>
+        <th scope="row" class="py-3 pr-4 font-normal">{DAY_LABELS[k]}<span class="ml-2 hidden rounded-full bg-leaf px-2 py-0.5 text-xs font-bold text-cream" data-today-label>Today</span></th>
+        <td class="py-3 text-right">{hours[k].closed ? 'Closed' : `${formatTime(hours[k].open)} – ${formatTime(hours[k].close)}`}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+{exceptions.length > 0 && (
+  <div class="mt-6 rounded-xl bg-accent/15 p-4">
+    <p class="font-bold">Special hours</p>
+    <ul class="mt-2 space-y-1">
+      {exceptions.map((e) => (
+        <li>{prettyDate(e.date)}{e.label && ` (${e.label})`}: <strong>{e.closed ? 'Closed' : `${formatTime(e.open)} – ${formatTime(e.close)}`}</strong></li>
+      ))}
+    </ul>
+  </div>
+)}
+{hours.note && <p class="mt-4 text-roast">{hours.note}</p>}
+
+<script>
+  const day = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisbane', weekday: 'long' }).format(new Date()).toLowerCase();
+  document.querySelectorAll<HTMLElement>(`[data-hours-table] [data-day="${day}"]`).forEach((row) => {
+    row.dataset.today = '';
+    row.querySelector<HTMLElement>('[data-today-label]')?.classList.remove('hidden');
+  });
+</script>

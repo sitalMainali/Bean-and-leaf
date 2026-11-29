@@ -1,0 +1,15 @@
+{
+  "name": "[PLACEHOLDER] Pot of Leaf Tea",
+  "category": "tea",
+  "description": "[PLACEHOLDER] List the teas you serve (e.g. English breakfast, Earl Grey, green, peppermint, chamomile) and the price.",
+  "price": null,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": false,
+  "available": true,
+  "placeholder": true,
+  "order": 530
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Corn Fritter Stack",
+  "category": "breakfast",
+  "description": "3 stacked fritters, bacon, smashed avo, rocket, free-range poached egg, house-made tomato aioli.",
+  "price": 24.5,
+  "variants": [],
+  "addOns": [],
+  "tags": [],
+  "photo": null,
+  "photoAlt": "",
+  "signature": true,
+  "available": true,
+  "placeholder": false,
+  "order": 120
+}
